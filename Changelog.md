@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.0.0
+
+**MSAT now needs S-Lib 4.1.0 or later.**
+
+### Changes
+- Custom Tooltip API is still optional, but needs version 6.0.0 or later when installed
+- The chestplate's crossbow tweak also covers the `#forge:tools/bows` and `#forge:tools/crossbows` tags, along with `#c:ranged_weapons`
+
+### Fixes
+- The config file comments for the leggings and the boots had their effects swapped
+- Eldritch End infusions on the skull no longer duplicate its attribute modifiers, and changing an infusion replaces the old one instead of keeping its values
+- Fixed a possible crash when another mod checked enchantments before Mutant Monsters registered its items
+
 ## 3.1.0+1.20.1
 
 ### General Changes
