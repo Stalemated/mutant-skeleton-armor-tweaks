@@ -11,19 +11,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
+import java.util.UUID;
 
 public final class SkullInfusion {
     private static final String INFUSIONS_TAG = "eldritch_infusions";
     private static final String MODIFIER_NAME = "Infusion modifier";
     private static final EquipmentSlot SKULL_SLOT = EquipmentSlot.HEAD;
-    private static final Set<Attribute> ATTRIBUTES_SUMMED_BY_ID = Set.of(Attributes.ATTACK_DAMAGE, Attributes.ATTACK_SPEED);
 
     private SkullInfusion() {
     }
@@ -65,11 +63,13 @@ public final class SkullInfusion {
     }
 
     private static void addInfusionModifiers(ItemStack infused, InfusableItemMaterial infusion, ItemStack material) {
+        UUID infusionId = infusion.getInfusionUUID(material.copyWithCount(1), SKULL_SLOT);
         List<InfusionModifiers.Bonus<Attribute>> bonuses = infusion.getInfusionAttributes().stream()
-                .map(holder -> new InfusionModifiers.Bonus<>(holder.attribute, new AttributeModifier(infusion.getInfusionUUID(material, SKULL_SLOT), MODIFIER_NAME, holder.amount, holder.operation)))
+                .map(holder -> new InfusionModifiers.Bonus<>(holder.attribute, new AttributeModifier(infusionId, MODIFIER_NAME, holder.amount, holder.operation)))
                 .toList();
 
-        Multimap<Attribute, AttributeModifier> merged = InfusionModifiers.merge(infused.getAttributeModifiers(SKULL_SLOT), bonuses, ATTRIBUTES_SUMMED_BY_ID::contains);
+        Multimap<Attribute, AttributeModifier> merged = InfusionModifiers.merge(infused.getAttributeModifiers(SKULL_SLOT), bonuses);
+        InfusionModifiers.removeStoredModifiers(infused.getTag(), SKULL_SLOT);
         merged.forEach((attribute, modifier) -> infused.addAttributeModifier(attribute, modifier, SKULL_SLOT));
     }
 }
