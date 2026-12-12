@@ -3,14 +3,14 @@ package com.stalemated.mutantskeletweaks.compat.eldritchend;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import elocindev.eldritch_end.api.infusion.InfusableItemMaterial;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.entity.attribute.EntityAttribute;
-import net.minecraft.entity.attribute.EntityAttributeModifier;
-import net.minecraft.entity.attribute.EntityAttributes;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.Registries;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Collection;
 
@@ -20,23 +20,23 @@ public class EldritchEndCompatManager {
     public static boolean applyInfusion(ItemStack base, ItemStack candidate, ItemStack addition, Slot outputSlot) {
         if (addition.isEmpty() || base.isEmpty() || candidate.isEmpty()) return false;
 
-        if (!candidate.isOf(skullItem)) return false;
+        if (!candidate.is(skullItem)) return false;
 
         if (addition.getItem() instanceof InfusableItemMaterial material) {
             if (material.getInfusionTemplate() != base.getItem()) return false;
             if (!material.applyToArmor() || !material.isInfusable()) return false;
 
-            NbtCompound existingInfusion = candidate.copy().getOrCreateSubNbt("eldritch_infusions");
+            CompoundTag existingInfusion = candidate.copy().getOrCreateTagElement("eldritch_infusions");
             boolean isAlreadyInfused = existingInfusion.getBoolean("isInfused");
 
             if (isAlreadyInfused && !material.canSwapInfusionTo().contains(existingInfusion.getString("materialIdentifier"))) return false;
 
             ItemStack potentialResult = candidate.copy();
-            NbtCompound nbt = potentialResult.getOrCreateSubNbt("eldritch_infusions");
+            CompoundTag nbt = potentialResult.getOrCreateTagElement("eldritch_infusions");
 
             nbt.putBoolean("isInfused", true);
-            nbt.putString("currentInfusion", Registries.ITEM.getId(addition.getItem()).getPath());
-            nbt.putString("materialIdentifier", Registries.ITEM.getId(addition.getItem()).toString());
+            nbt.putString("currentInfusion", BuiltInRegistries.ITEM.getKey(addition.getItem()).getPath());
+            nbt.putString("materialIdentifier", BuiltInRegistries.ITEM.getKey(addition.getItem()).toString());
 
             /* Future implementation (Eldritch End natively handles attribute scaling and dynamic changes via tag)
             *  Probably will need to redo the entire API over there to abstract everything
@@ -46,7 +46,7 @@ public class EldritchEndCompatManager {
 
             oldInfusionImpl(potentialResult, material, addition);
 
-            outputSlot.setStack(potentialResult);
+            outputSlot.setByPlayer(potentialResult);
             return true;
         }
 
@@ -56,24 +56,24 @@ public class EldritchEndCompatManager {
     public static void oldInfusionImpl(ItemStack potentialResult, InfusableItemMaterial material, ItemStack addition) {
         EquipmentSlot slot = EquipmentSlot.HEAD;
 
-        Multimap<EntityAttribute, EntityAttributeModifier> originalModifiers = HashMultimap.create();
+        Multimap<Attribute, AttributeModifier> originalModifiers = HashMultimap.create();
         originalModifiers.putAll(potentialResult.getAttributeModifiers(slot));
 
-        Multimap<EntityAttribute, EntityAttributeModifier> mergedModifiers = HashMultimap.create(originalModifiers);
+        Multimap<Attribute, AttributeModifier> mergedModifiers = HashMultimap.create(originalModifiers);
 
         for (var holder : material.getInfusionAttributes()) {
-            EntityAttributeModifier newModifier = new EntityAttributeModifier(
+            AttributeModifier newModifier = new AttributeModifier(
                     material.getInfusionUUID(addition, slot),
                     "Infusion modifier",
                     holder.amount,
                     holder.operation
             );
 
-            if (holder.attribute.equals(EntityAttributes.GENERIC_ATTACK_DAMAGE) || holder.attribute.equals(EntityAttributes.GENERIC_ATTACK_SPEED)) {
-                Collection<EntityAttributeModifier> existingModifiers = mergedModifiers.get(holder.attribute);
-                EntityAttributeModifier toReplace = null;
+            if (holder.attribute.equals(Attributes.ATTACK_DAMAGE) || holder.attribute.equals(Attributes.ATTACK_SPEED)) {
+                Collection<AttributeModifier> existingModifiers = mergedModifiers.get(holder.attribute);
+                AttributeModifier toReplace = null;
 
-                for (EntityAttributeModifier existingModifier : existingModifiers) {
+                for (AttributeModifier existingModifier : existingModifiers) {
                     if (existingModifier.getId().equals(newModifier.getId())) {
                         toReplace = existingModifier;
                         break;
@@ -82,10 +82,10 @@ public class EldritchEndCompatManager {
 
                 if (toReplace != null) {
                     mergedModifiers.remove(holder.attribute, toReplace);
-                    mergedModifiers.put(holder.attribute, new EntityAttributeModifier(
+                    mergedModifiers.put(holder.attribute, new AttributeModifier(
                             toReplace.getId(),
                             toReplace.getName(),
-                            toReplace.getValue() + newModifier.getValue(),
+                            toReplace.getAmount() + newModifier.getAmount(),
                             toReplace.getOperation()
                     ));
                 } else {
@@ -97,8 +97,8 @@ public class EldritchEndCompatManager {
         }
 
         for (var entry : mergedModifiers.entries()) {
-            EntityAttribute attribute = entry.getKey();
-            EntityAttributeModifier modifier = entry.getValue();
+            Attribute attribute = entry.getKey();
+            AttributeModifier modifier = entry.getValue();
 
             potentialResult.addAttributeModifier(attribute, modifier, slot);
         }

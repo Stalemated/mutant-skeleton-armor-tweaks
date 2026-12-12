@@ -9,17 +9,17 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 import java.util.function.Function;
 
 public class MSATConfigScreen {
     public static Screen create(Screen parent) {
         return YetAnotherConfigLib.createBuilder()
-                .title(Text.translatable("msat.config_screen.title"))
+                .title(Component.translatable("msat.config_screen.title"))
                 .category(ConfigCategory.createBuilder()
-                        .name(Text.translatable("msat.config_screen.category.general"))
+                        .name(Component.translatable("msat.config_screen.category.general"))
                         .group(createOptionsGroup())
                         .build())
                 .build()
@@ -30,10 +30,10 @@ public class MSATConfigScreen {
         boolean canEdit = ClientConfigPermissions.OP_OR_SP.get();
 
         return OptionGroup.createBuilder()
-                .name(Text.translatable("msat.config_screen.group.armor_effects"))
+                .name(Component.translatable("msat.config_screen.group.armor_effects"))
                 .description(OptionDescription.of(
-                        Text.translatable("msat.config_screen.group.armor_effects.description"),
-                        canEdit ? Text.empty() : Text.translatable("msat.config_screen.op_required")
+                        Component.translatable("msat.config_screen.group.armor_effects.description"),
+                        canEdit ? Component.empty() : Component.translatable("msat.config_screen.op_required")
                 ))
                 .option(createBooleanOption("enableSkullMultishot", "enable_skull_multishot", canEdit, cfg -> cfg.enableSkullMultishot, true))
                 .option(createBooleanOption("enableChestplateDrawSpeed", "enable_chestplate_draw_speed", canEdit, cfg -> cfg.enableChestplateDrawSpeed, true))
@@ -46,10 +46,10 @@ public class MSATConfigScreen {
     private static Option<Boolean> createBooleanOption(String configKey, String langKeySuffix, boolean canEdit, Function<MSATConfig, Boolean> getter, boolean defaultValue) {
         String langKey = "msat.config_screen." + langKeySuffix;
         return Option.<Boolean>createBuilder()
-                .name(Text.translatable(langKey))
+                .name(Component.translatable(langKey))
                 .description(OptionDescription.of(
-                        Text.translatable(langKey + ".description"),
-                        canEdit ? Text.empty() : Text.translatable("msat.config_screen.op_required")
+                        Component.translatable(langKey + ".description"),
+                        canEdit ? Component.empty() : Component.translatable("msat.config_screen.op_required")
                 ))
                 .binding(
                         defaultValue,

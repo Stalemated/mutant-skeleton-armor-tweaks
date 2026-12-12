@@ -1,7 +1,7 @@
 package com.stalemated.mutantskeletweaks.registry;
 
 import fuzs.mutantmonsters.init.ModRegistry;
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 
 public class ArmorRegistry {
     public static Item skullItem = ModRegistry.MUTANT_SKELETON_SKULL_ITEM.get();

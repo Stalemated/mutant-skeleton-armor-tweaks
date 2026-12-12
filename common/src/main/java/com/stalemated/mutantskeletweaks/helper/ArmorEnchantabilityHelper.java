@@ -1,11 +1,11 @@
 package com.stalemated.mutantskeletweaks.helper;
 
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentLevelEntry;
-import net.minecraft.enchantment.EnchantmentTarget;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.registry.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
@@ -14,37 +14,37 @@ import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
 
 public class ArmorEnchantabilityHelper {
 
-    public static boolean enchantabilityConditions(EnchantmentTarget target, Item item) {
+    public static boolean enchantabilityConditions(EnchantmentCategory target, Item item) {
         if (item != skullItem) return false;
 
-        return target == EnchantmentTarget.ARMOR ||
-                target == EnchantmentTarget.ARMOR_HEAD ||
-                target == EnchantmentTarget.BREAKABLE ||
-                target == EnchantmentTarget.VANISHABLE;
+        return target == EnchantmentCategory.ARMOR ||
+                target == EnchantmentCategory.ARMOR_HEAD ||
+                target == EnchantmentCategory.BREAKABLE ||
+                target == EnchantmentCategory.VANISHABLE;
     }
 
-    public static void allowMutantSkullEnchantments(EnchantmentTarget target, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+    public static void allowMutantSkullEnchantments(EnchantmentCategory target, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (enchantabilityConditions(target, stack.getItem())) {
             cir.setReturnValue(true);
         }
     }
 
-    public static void addMutantSkullEnchantments(int power, ItemStack stack, boolean treasureAllowed, List<EnchantmentLevelEntry> entries) {
+    public static void addMutantSkullEnchantments(int power, ItemStack stack, boolean treasureAllowed, List<EnchantmentInstance> entries) {
         if (entries == null) return;
 
-        for (Enchantment enchantment : Registries.ENCHANTMENT) {
+        for (Enchantment enchantment : BuiltInRegistries.ENCHANTMENT) {
             if (shouldAddEnchantment(enchantment, stack, treasureAllowed, entries)) {
                 addEnchantmentLevels(entries, enchantment, power);
             }
         }
     }
 
-    private static boolean shouldAddEnchantment(Enchantment enchantment, ItemStack stack, boolean treasureAllowed, List<EnchantmentLevelEntry> entries) {
-        if (enchantment.isTreasure() && !treasureAllowed) return false;
-        if (!enchantment.isAvailableForRandomSelection()) return false;
-        if (!enchantabilityConditions(enchantment.target, stack.getItem())) return false;
+    private static boolean shouldAddEnchantment(Enchantment enchantment, ItemStack stack, boolean treasureAllowed, List<EnchantmentInstance> entries) {
+        if (enchantment.isTreasureOnly() && !treasureAllowed) return false;
+        if (!enchantment.isDiscoverable()) return false;
+        if (!enchantabilityConditions(enchantment.category, stack.getItem())) return false;
 
-        for (EnchantmentLevelEntry entry : entries) {
+        for (EnchantmentInstance entry : entries) {
             if (entry.enchantment == enchantment) {
                 return false;
             }
@@ -53,10 +53,10 @@ public class ArmorEnchantabilityHelper {
         return true;
     }
 
-    private static void addEnchantmentLevels(List<EnchantmentLevelEntry> entries, Enchantment enchantment, int power) {
+    private static void addEnchantmentLevels(List<EnchantmentInstance> entries, Enchantment enchantment, int power) {
         for (int i = enchantment.getMaxLevel(); i >= enchantment.getMinLevel(); --i) {
-            if (power >= enchantment.getMinPower(i) && power <= enchantment.getMaxPower(i)) {
-                entries.add(new EnchantmentLevelEntry(enchantment, i));
+            if (power >= enchantment.getMinCost(i) && power <= enchantment.getMaxCost(i)) {
+                entries.add(new EnchantmentInstance(enchantment, i));
                 break;
             }
         }

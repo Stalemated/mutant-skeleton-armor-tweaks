@@ -1,9 +1,9 @@
 package com.stalemated.mutantskeletweaks.mixin;
 
 import com.stalemated.mutantskeletweaks.helper.ArmorEnchantabilityHelper;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentTarget;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,10 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EnchantmentMixin {
     @Final
     @Shadow
-    public EnchantmentTarget target;
+    public EnchantmentCategory category;
 
-    @Inject(method = "isAcceptableItem", at = @At("HEAD"), cancellable = true)
-    private void allowMutantSkullEnchantments(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
-        ArmorEnchantabilityHelper.allowMutantSkullEnchantments(target, stack, cir);
+    @Inject(method = "canEnchant", at = @At("HEAD"), cancellable = true)
+    private void allowMutantSkullEnchantments(ItemStack itemStack, CallbackInfoReturnable<Boolean> cir) {
+        ArmorEnchantabilityHelper.allowMutantSkullEnchantments(category, itemStack, cir);
     }
 }

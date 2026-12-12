@@ -1,11 +1,11 @@
 package com.stalemated.mutantskeletweaks.handler;
 
 import fuzs.mutantmonsters.world.level.block.entity.SkullWithItemTagBlockEntity;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.loot.context.LootContextParameterSet;
-import net.minecraft.loot.context.LootContextParameters;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import java.util.List;
 
@@ -13,11 +13,11 @@ import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
 
 public class SkullDropHandler {
     
-    public static void processSkullDrop(LootContextParameterSet.Builder builder, List<ItemStack> drops) {
-        BlockEntity be = builder.getOptional(LootContextParameters.BLOCK_ENTITY);
+    public static void processSkullDrop(LootParams.Builder builder, List<ItemStack> drops) {
+        BlockEntity be = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
 
         if (be instanceof SkullWithItemTagBlockEntity) {
-            NbtCompound blockEntityNbt = be.createNbt();
+            CompoundTag blockEntityNbt = be.saveWithoutMetadata();
 
             if (blockEntityNbt.contains("ItemTag", 10)) {
                 putNbtOnDrop(blockEntityNbt, drops);
@@ -25,12 +25,12 @@ public class SkullDropHandler {
         }
     }
 
-    private static void putNbtOnDrop(NbtCompound compoundTag, List<ItemStack> drops) {
-        NbtCompound itemTag = compoundTag.getCompound("ItemTag");
+    private static void putNbtOnDrop(CompoundTag compoundTag, List<ItemStack> drops) {
+        CompoundTag itemTag = compoundTag.getCompound("ItemTag");
 
         for (ItemStack drop : drops) {
-            if (drop.isOf(skullItem)) {
-                drop.getOrCreateNbt().copyFrom(itemTag);
+            if (drop.is(skullItem)) {
+                drop.getOrCreateTag().merge(itemTag);
             }
         }
     }
