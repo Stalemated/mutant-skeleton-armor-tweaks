@@ -1,0 +1,31 @@
+{
+  "msat.config_screen.title": "Mutant Skeleton Armor Tweaks",
+  
+  "msat.category.general": "General Config",
+  
+  "msat.group.armor_effects": "Armor Effects",
+  "msat.group.armor_effects.desc": "Configure the armor effects provided by the Mutant Skeleton set.",
+  
+  "msat.option.enable_skull_multishot": "Enable Skull Multishot",
+  "msat.option.enable_skull_multishot.desc": "Enable the multishot ability when wearing the §6Mutant Skeleton Skull§r.\n\n§7This ability enables multishot for bows, with arrows being shot with a tighter spread than the multishot enchant for crossbows.§r",
+  
+  "msat.option.enable_chestplate_draw_speed": "Enable Chestplate Draw Speed",
+  "msat.option.enable_chestplate_draw_speed.desc": "Enable faster bow draw speed when wearing the §6Mutant Skeleton Chestplate§r.",
+  
+  "msat.option.enable_chestplate_crossbow_tweak": "Enable Chestplate Crossbow Compatibility",
+  "msat.option.enable_chestplate_crossbow_tweak.desc": "Enables crossbows to be compatible with the §6Mutant Skeleton Chestplate's§r faster draw speed §c(if enabled)§r when wearing it.",
+  
+  "msat.option.enable_leggings_effect": "Enable Leggings Effect",
+  "msat.option.enable_leggings_effect.desc": "Enable Speed II when wearing the §6Mutant Skeleton Leggings§r.",
+  
+  "msat.option.enable_boots_effect": "Enable Boots Effect",
+  "msat.option.enable_boots_effect.desc": "Enable Jump Boost II when wearing the §6Mutant Skeleton Boots§r.",
+
+  "msat.tooltip.speed": " II (∞)",
+  "msat.tooltip.jump_boost": " II (∞)",
+  "msat.tooltip.skull_multishot": "Enables Multishot for Bows",
+  "msat.tooltip.chestplate_draw_speed.enabled": "§a- Faster Draw Speed",
+  "msat.tooltip.chestplate_draw_speed.disabled": "§7- Faster Draw Speed",
+  "msat.tooltip.chestplate_crossbow.enabled": "§a- Crossbow compatibility",
+  "msat.tooltip.chestplate_crossbow.disabled": "§7- Crossbow compatibility"
+}

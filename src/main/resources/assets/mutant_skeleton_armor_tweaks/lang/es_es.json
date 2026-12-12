@@ -1,0 +1,31 @@
+{
+  "msat.config_screen.title": "Mutant Skeleton Armor Tweaks",
+  
+  "msat.category.general": "Configuración General",
+  
+  "msat.group.armor_effects": "Efectos de Armadura",
+  "msat.group.armor_effects.desc": "Configura los efectos de armadura que provee el set de Esqueleto Mutante.",
+  
+  "msat.option.enable_skull_multishot": "Activar Multidisparo del Cráneo",
+  "msat.option.enable_skull_multishot.desc": "Activa la habilidad de multidisparo al llevar puesto el §6Cráneo de Esqueleto Mutante§r.\n\n§7Esta habilidad activa el multidisparo para arcos, disparando flechas con una dispersión más cerrada que el encantamiento de multidisparo para ballestas.§r",
+  
+  "msat.option.enable_chestplate_draw_speed": "Activar velocidad de tensado del peto",
+  "msat.option.enable_chestplate_draw_speed.desc": "Activa una mayor velocidad de tensado de arcos al llevar puesto el §6Peto de Esqueleto Mutante§r.",
+  
+  "msat.option.enable_chestplate_crossbow_tweak": "Activar compatibilidad con ballestas del peto",
+  "msat.option.enable_chestplate_crossbow_tweak.desc": "Permite que las ballestas sean compatibles con la mayor velocidad de tensado del §6Peto de Esqueleto Mutante§r §c(si está activada)§r al llevarlo puesto.",
+  
+  "msat.option.enable_leggings_effect": "Activar efecto de las grebas",
+  "msat.option.enable_leggings_effect.desc": "Activa Velocidad II al llevar puestas las §6Grebas de Esqueleto Mutante§r.",
+  
+  "msat.option.enable_boots_effect": "Activar efecto de las botas",
+  "msat.option.enable_boots_effect.desc": "Activa Supersalto II al llevar puestas las §6Botas de Esqueleto Mutante§r.",
+
+  "msat.tooltip.speed": " II (∞)",
+  "msat.tooltip.jump_boost": " II (∞)",
+  "msat.tooltip.skull_multishot": "Permite multidisparo en arcos",
+  "msat.tooltip.chestplate_draw_speed.enabled": "§a- Mayor velocidad de tensado",
+  "msat.tooltip.chestplate_draw_speed.disabled": "§7- Mayor velocidad de tensado",
+  "msat.tooltip.chestplate_crossbow.enabled": "§a- Compatibilidad con ballestas",
+  "msat.tooltip.chestplate_crossbow.disabled": "§7- Compatibilidad con ballestas"
+}

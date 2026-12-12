@@ -1,0 +1,20 @@
+{
+    "required": true,
+    "package": "com.stalemated.mutantskeletweaks.mixin",
+    "compatibilityLevel": "${mixin_compatibility}",
+    "minVersion": "0.8",
+    "mixins": [
+        "AbstractBlockMixin",
+        "EnchantmentHelperMixin",
+        "EnchantmentMixin",
+        "ItemMixin",
+        "PlayerEventsHandlerMixin",
+        "SkeletonArmorItemMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}

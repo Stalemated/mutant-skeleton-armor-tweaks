@@ -1,0 +1,16 @@
+{
+    "required": true,
+    "package": "com.stalemated.mutantskeletweaks.fabric.mixin",
+    "plugin": "com.stalemated.lib.mixin.ConditionalMixinPlugin",
+    "compatibilityLevel": "${mixin_compatibility}",
+    "minVersion": "0.8",
+    "mixins": [
+        "SmithingScreenHandlerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}

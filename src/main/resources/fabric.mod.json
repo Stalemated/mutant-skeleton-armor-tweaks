@@ -1,0 +1,42 @@
+{
+    "schemaVersion": 1,
+    "id": "${id}",
+    "version": "${version}",
+    "name": "${name}",
+    "description": "${description}",
+    "authors": [
+        "${author}"
+    ],
+    "contact": {
+        "homepage": "https://www.curseforge.com/minecraft/mc-mods/mutant-skeleton-armor-tweaks",
+        "sources": "${sources}",
+        "issues": "${sources}/issues"
+    },
+    "license": "MIT",
+    "icon": "assets/${id}/icon.png",
+    "environment": "${environment}",
+    "entrypoints": {
+        "main": [
+            "com.stalemated.mutantskeletweaks.MutantSkeletonArmorTweaks"
+        ],
+        "client": [
+            "com.stalemated.mutantskeletweaks.MSATClient"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=${fabric_loader}",
+        "minecraft": "${minecraft}",
+        "java": ">=${java_version}",
+        "fabric-api": "*",
+        "s_lib": ">=${slib}",
+        "mutantmonsters": ">=${mutant_monsters_min}"
+    },
+    "suggests": {
+        "modmenu": "*",
+        "yet_another_config_lib_v3": "*",
+        "customtooltips": ">=${cta_min}"
+    },
+    "breaks": {
+        "customtooltips": "<${cta_min}"
+    }
+}
