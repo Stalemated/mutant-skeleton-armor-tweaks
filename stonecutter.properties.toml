@@ -30,6 +30,7 @@ publish.optional = ["yacl", "custom-tooltip-api"]
 dev.mutant_monsters = true
 dev.cta = true
 dev.eldritch_end = true
+dev.tierify = true
 
 
 ["1.20.1"]
@@ -47,10 +48,13 @@ deps.forge_config_api_port = "maven.modrinth:forge-config-api-port:v8.0.3-1.20.1
 deps.cta = "maven.modrinth:custom-tooltip-api:6.0.0+1.20.1-fabric"
 deps.eldritch_end = "maven.modrinth:eldritch-end:aM2npsuI"
 deps.necronomicon = "maven.modrinth:necronomicon:bgc6xYvl"
-deps.azurelib = "maven.modrinth:azurelib:jiuofXlt"
+deps.azurelib = "maven.modrinth:7zlUOZvb:s06haAvm"
+deps.tierify = "maven.modrinth:k4TNt1mM:7ear4nmy"
+deps.cloth_config = "maven.modrinth:9s6osm5g:2xQdCMyG"
 publish.optional = ["yacl", "custom-tooltip-api", "eldritch-end"]
 runtime.mutant_monsters = ["mutant_monsters", "puzzles_lib", "forge_config_api_port"]
 runtime.cta = ["cta"]
+runtime.tierify = ["tierify", "cloth_config"]
 runtime.eldritch_end = ["eldritch_end", "necronomicon", "azurelib"]
 
 [forge."1.20.1"]
