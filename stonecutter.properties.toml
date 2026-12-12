@@ -54,7 +54,7 @@ deps.cloth_config = "maven.modrinth:9s6osm5g:2xQdCMyG"
 publish.optional = ["yacl", "custom-tooltip-api", "eldritch-end"]
 runtime.mutant_monsters = ["mutant_monsters", "puzzles_lib", "forge_config_api_port"]
 runtime.cta = ["cta"]
-runtime.tierify = ["tierify", "cloth_config"]
+runtime.tierify = ["tierify", "necronomicon", "cloth_config"]
 runtime.eldritch_end = ["eldritch_end", "necronomicon", "azurelib"]
 
 [forge."1.20.1"]
