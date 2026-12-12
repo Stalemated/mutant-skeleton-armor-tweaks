@@ -15,9 +15,9 @@ public class MSATConfig {
     @Comment("Enable the crossbow tweaks when wearing the chestplate")
     public boolean enableChestplateCrossbowTweak = true;
 
-    @Comment("Enable jump boost when wearing the leggings")
+    @Comment("Enable speed when wearing the leggings")
     public boolean enableLeggingsEffect = true;
 
-    @Comment("Enable speed when wearing the boots")
+    @Comment("Enable jump boost when wearing the boots")
     public boolean enableBootsEffect = true;
 }
