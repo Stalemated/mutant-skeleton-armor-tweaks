@@ -1,6 +1,6 @@
 package com.stalemated.mutantskeletweaks.mixin;
 
-import com.stalemated.mutantskeletweaks.helper.ArmorEnchantabilityHelper;
+import com.stalemated.mutantskeletweaks.armor.SkullEnchanting;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
@@ -19,6 +19,6 @@ public abstract class EnchantmentMixin {
 
     @Inject(method = "canEnchant", at = @At("HEAD"), cancellable = true)
     private void mutant_skeleton_armor_tweaks$allowMutantSkullEnchantments(ItemStack itemStack, CallbackInfoReturnable<Boolean> cir) {
-        ArmorEnchantabilityHelper.allowMutantSkullEnchantments(category, itemStack, cir);
+        if (SkullEnchanting.canEnchant(itemStack, category)) cir.setReturnValue(true);
     }
 }
