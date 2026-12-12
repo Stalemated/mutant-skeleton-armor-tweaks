@@ -1,5 +1,6 @@
 package com.stalemated.mutantskeletweaks.handler;
 
+import com.stalemated.mutantskeletweaks.armor.MutantSkeletonArmor;
 import fuzs.mutantmonsters.world.level.block.entity.SkullWithItemTagBlockEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -8,8 +9,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import java.util.List;
-
-import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
 
 public class SkullDropHandler {
     
@@ -29,7 +28,7 @@ public class SkullDropHandler {
         CompoundTag itemTag = compoundTag.getCompound("ItemTag");
 
         for (ItemStack drop : drops) {
-            if (drop.is(skullItem)) {
+            if (MutantSkeletonArmor.isSkull(drop)) {
                 drop.getOrCreateTag().merge(itemTag);
             }
         }

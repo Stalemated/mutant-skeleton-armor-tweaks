@@ -17,7 +17,7 @@ dependencies {
 
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
-    listOf("mutant_monsters", "puzzles_lib", "cta", "eldritch_end").forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
+    listOf("mutant_monsters", "cta", "eldritch_end").forEach { mod -> findProperty("deps.$mod")?.let { modCompileOnly(it as String) } }
 
     testRuntimeOnly(files(sourceSets.main.get().compileClasspath))
 }

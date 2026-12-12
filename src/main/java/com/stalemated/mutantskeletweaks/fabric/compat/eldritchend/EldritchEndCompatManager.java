@@ -3,6 +3,7 @@ package com.stalemated.mutantskeletweaks.fabric.compat.eldritchend;
 //? if fabric {
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
+import com.stalemated.mutantskeletweaks.armor.MutantSkeletonArmor;
 import elocindev.eldritch_end.api.infusion.InfusableItemMaterial;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -15,13 +16,11 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Collection;
 
-import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
-
 public class EldritchEndCompatManager {
     public static boolean applyInfusion(ItemStack base, ItemStack candidate, ItemStack addition, Slot outputSlot) {
         if (addition.isEmpty() || base.isEmpty() || candidate.isEmpty()) return false;
 
-        if (!candidate.is(skullItem)) return false;
+        if (!MutantSkeletonArmor.isSkull(candidate)) return false;
 
         if (addition.getItem() instanceof InfusableItemMaterial material) {
             if (material.getInfusionTemplate() != base.getItem()) return false;

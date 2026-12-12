@@ -1,5 +1,6 @@
 package com.stalemated.mutantskeletweaks.helper;
 
+import com.stalemated.mutantskeletweaks.armor.MutantSkeletonArmor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,12 +11,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
-
 public class ArmorEnchantabilityHelper {
 
     public static boolean enchantabilityConditions(EnchantmentCategory target, Item item) {
-        if (item != skullItem) return false;
+        if (!MutantSkeletonArmor.isSkull(item)) return false;
 
         return target == EnchantmentCategory.ARMOR ||
                 target == EnchantmentCategory.ARMOR_HEAD ||

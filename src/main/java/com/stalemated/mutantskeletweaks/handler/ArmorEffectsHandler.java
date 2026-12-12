@@ -1,6 +1,7 @@
 package com.stalemated.mutantskeletweaks.handler;
 
 import com.stalemated.lib.util.ResourceIds;
+import com.stalemated.mutantskeletweaks.armor.MutantSkeletonArmor;
 import com.stalemated.mutantskeletweaks.config.MSATConfigRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -10,8 +11,6 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
-import static com.stalemated.mutantskeletweaks.registry.ArmorRegistry.skullItem;
 
 public class ArmorEffectsHandler {
     private static final TagKey<Item> RANGED_WEAPON_TAG = TagKey.create(Registries.ITEM, ResourceIds.of("c", "ranged_weapons"));
@@ -46,7 +45,7 @@ public class ArmorEffectsHandler {
     public static ItemStack getSkullStack(Player player) {
         ItemStack realItemStack = player.getItemBySlot(EquipmentSlot.HEAD);
 
-        if (realItemStack.is(skullItem) && !MSATConfigRegistry.CONFIG.get().enableSkullMultishot) {
+        if (MutantSkeletonArmor.isSkull(realItemStack) &&!MSATConfigRegistry.CONFIG.get().enableSkullMultishot) {
             return ItemStack.EMPTY;
         }
 
