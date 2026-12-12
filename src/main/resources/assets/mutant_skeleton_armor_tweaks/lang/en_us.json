@@ -25,7 +25,6 @@
   "msat.tooltip.jump_boost": " II (∞)",
   "msat.tooltip.skull_multishot": "Enables Multishot for Bows",
   "msat.tooltip.chestplate_draw_speed.enabled": "§a- Faster Draw Speed",
-  "msat.tooltip.chestplate_draw_speed.disabled": "§7- Faster Draw Speed",
   "msat.tooltip.chestplate_crossbow.enabled": "§a- Crossbow compatibility",
   "msat.tooltip.chestplate_crossbow.disabled": "§7- Crossbow compatibility"
 }

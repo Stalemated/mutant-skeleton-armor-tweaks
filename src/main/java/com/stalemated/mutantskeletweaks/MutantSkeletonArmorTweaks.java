@@ -44,7 +44,5 @@ implements ModInitializer
 
     private static void init() {
         MSATConfigRegistry.register();
-
-        LOGGER.info("Mutant Skeleton Armor Tweaks loaded successfully!");
     }
 }

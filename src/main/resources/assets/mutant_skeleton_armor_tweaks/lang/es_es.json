@@ -25,7 +25,6 @@
   "msat.tooltip.jump_boost": " II (∞)",
   "msat.tooltip.skull_multishot": "Permite multidisparo en arcos",
   "msat.tooltip.chestplate_draw_speed.enabled": "§a- Mayor velocidad de tensado",
-  "msat.tooltip.chestplate_draw_speed.disabled": "§7- Mayor velocidad de tensado",
   "msat.tooltip.chestplate_crossbow.enabled": "§a- Compatibilidad con ballestas",
   "msat.tooltip.chestplate_crossbow.disabled": "§7- Compatibilidad con ballestas"
 }
