@@ -5,7 +5,7 @@
     "compatibilityLevel": "${mixin_compatibility}",
     "minVersion": "0.8",
     "mixins": [
-        "SmithingScreenHandlerMixin"
+        "SmithingMenuMixin"
     ],
     "injectors": {
         "defaultRequire": 1
